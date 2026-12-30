@@ -1,0 +1,52 @@
+{
+  "listings": [
+    {
+      "id": "65b1399a-d217-4e15-9e2d-c1b69a1bba51",
+      "title": "Red Cricket Ball",
+      "category": "Sports",
+      "location": "mangalore",
+      "price": 45,
+      "rating": 5.0,
+      "reviews": 0,
+      "owner": "Vikhayth Karanth",
+      "owner_email": "vikhyath08@gmail.com",
+      "image": "/uploads/0ad45e59b1244ed2a811d09cd15a7f97_photo.jpg",
+      "description": "A classic red leather cricket ball features a prominent white stitched seam running down the center. The spherical sports equipment displays a polished finish with some visible wear patterns.",
+      "keywords": [
+        "cricket ball",
+        "red ball",
+        "leather ball",
+        "sports equipment",
+        "cricket gear",
+        "stitched seam"
+      ],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "d17b17c3-d319-466a-a687-8c200bbbc21d",
+      "title": "Red Cricket Ball",
+      "category": "Sports",
+      "location": "mangalore",
+      "price": 70,
+      "rating": 5.0,
+      "reviews": 0,
+      "owner": "Vikhyath Karanth",
+      "owner_email": "vikhyath08@gmail.com",
+      "image": "/uploads/1bcf788bc8e342628a9da2487614d2a8_Screenshot_2026-12-28_at_7.31.57_PM.png",
+      "description": "A standard red leather cricket ball features a prominent stitched seam down the center. The ball shows a smooth, polished surface characteristic of equipment used in the sport.",
+      "keywords": [
+        "cricket ball",
+        "red ball",
+        "leather ball",
+        "sports equipment",
+        "game ball",
+        "cricket gear",
+        "sporting good"
+      ],
+      "available": true,
+      "featured": false
+    }
+  ],
+  "bookings": []
+}
