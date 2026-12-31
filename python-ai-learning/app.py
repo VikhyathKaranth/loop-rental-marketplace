@@ -770,9 +770,20 @@ PAGE = r"""
             <img src="${item.image}" alt="${item.title}">
             <div><strong>${item.title}</strong><span>${item.location} · ${item.currency_symbol}${item.price}/day</span></div>
             <button class="chip" onclick="closeMyListings();showItem('${item.id}')">View</button>
+            <button class="chip" onclick="deleteListing('${item.id}')">Delete</button>
           </div>`).join("");
       }
       document.getElementById("myListingsModal").classList.add("open");
+    }
+
+    async function deleteListing(id) {
+      const user = JSON.parse(localStorage.getItem("loopUser") || "null");
+      if (!user || !confirm("Delete this listing? This can't be undone.")) return;
+      const res = await fetch(`/api/listings/${id}?email=${encodeURIComponent(user.email)}`, {method:"DELETE"});
+      if (!res.ok) return toast("Couldn't delete that listing");
+      toast("Listing deleted");
+      loadListings();
+      openMyListings();
     }
 
     function toast(text) {
@@ -890,6 +901,32 @@ def create_booking():
     return jsonify({"ok": True, "booking": booking}), 201
 
 
+@app.route("/api/listings/<listing_id>", methods=["DELETE"])
+def delete_listing(listing_id):
+    email = request.args.get("email", "").strip().lower()
+    item = next((i for i in listings if i["id"] == listing_id), None)
+    if not item:
+        return jsonify({"error": "Listing not found"}), 404
+    if not email or item.get("owner_email", "").lower() != email:
+        return jsonify({"error": "You can only delete your own listings"}), 403
+
+    listings.remove(item)
+    photo = item["image"].removeprefix("/uploads/") if item["image"].startswith("/uploads/") else None
+    if DATABASE_URL:
+        with db() as conn:
+            conn.execute("DELETE FROM listings WHERE id = %s", (listing_id,))
+            if photo:
+                conn.execute("DELETE FROM images WHERE name = %s", (photo,))
+    else:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump({"listings": listings, "bookings": bookings}, f, indent=2)
+        if photo:
+            path = os.path.join(app.config["UPLOAD_FOLDER"], os.path.basename(photo))
+            if os.path.exists(path):
+                os.remove(path)
+    return jsonify({"ok": True})
+
+
 @app.route("/api/listings/<listing_id>", methods=["GET"])
 def api_listing_detail(listing_id):
     item = next((item for item in listings if item["id"] == listing_id), None)
@@ -968,5 +1005,6 @@ def uploaded_file(filename):
 
 if __name__ == "__main__":
     app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", "5001")))
+
 
 
